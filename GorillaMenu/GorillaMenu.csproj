@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Version>0.2.0</Version>
+    <AssemblyName>GorillaMenu</AssemblyName>
+    <DebugType>embedded</DebugType>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(GorillaTagDir)' != ''">
+    <GameManagedDir Condition="'$(GameManagedDir)' == ''">$(GorillaTagDir)/Gorilla Tag_Data/Managed</GameManagedDir>
+    <BepInExCoreDir Condition="'$(BepInExCoreDir)' == ''">$(GorillaTagDir)/BepInEx/core</BepInExCoreDir>
+  </PropertyGroup>
+  <PropertyGroup>
+    <UnityUiDir Condition="'$(UnityUiDir)' == ''">$(GameManagedDir)</UnityUiDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BepInEx" HintPath="$(BepInExCoreDir)/BepInEx.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(GameManagedDir)/UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GameManagedDir)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UIModule" HintPath="$(GameManagedDir)/UnityEngine.UIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(GameManagedDir)/UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="UnityEngine.AudioModule" HintPath="$(GameManagedDir)/UnityEngine.AudioModule.dll" Private="false" />
+    <Reference Include="UnityEngine.XRModule" HintPath="$(GameManagedDir)/UnityEngine.XRModule.dll" Private="false" />
+    <Reference Include="UnityEngine.VRModule" HintPath="$(GameManagedDir)/UnityEngine.VRModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(UnityUiDir)/UnityEngine.UI.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="ValidateReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(GameManagedDir)' == '' Or '$(BepInExCoreDir)' == ''"
+           Text="Set GorillaTagDir to a Windows Mono game directory, or set GameManagedDir and BepInExCoreDir to trusted reference directories. See Documentation/Installation.md." />
+    <Error Condition="'%(Reference.HintPath)' != '' And !Exists('%(Reference.HintPath)')"
+           Text="Missing reference %(Reference.HintPath). See Documentation/Installation.md." />
+  </Target>
+</Project>

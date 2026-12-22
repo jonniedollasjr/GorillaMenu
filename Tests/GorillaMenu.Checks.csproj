@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(BepInExCoreDir)' != ''">
+    <DefineConstants>$(DefineConstants);LOADER_CONFIG_CHECKS</DefineConstants>
+    <OutputPath>bin/$(Configuration)/loader/</OutputPath>
+    <IntermediateOutputPath>obj/$(Configuration)/loader/</IntermediateOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../GorillaMenu/Features/OwnedValue.cs;../GorillaMenu/Features/MenuItem.cs;../GorillaMenu/Input/InputLatch.cs;../GorillaMenu/UI/MenuNavigation.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(BepInExCoreDir)' != ''">
+    <Compile Include="../GorillaMenu/Plugin/PluginConfiguration.cs" />
+    <Reference Include="BepInEx" HintPath="$(BepInExCoreDir)/BepInEx.dll" />
+  </ItemGroup>
+</Project>
